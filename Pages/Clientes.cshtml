@@ -1,0 +1,56 @@
+@page
+@model ClientesModel
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<h1>Clientes</h1>
+
+<form method="post" class="mb-4">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <label asp-for="NuevoCliente.Nombre" class="form-label"></label>
+            <input asp-for="NuevoCliente.Nombre" class="form-control" />
+            <span asp-validation-for="NuevoCliente.Nombre" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="NuevoCliente.Apellido" class="form-label"></label>
+            <input asp-for="NuevoCliente.Apellido" class="form-control" />
+            <span asp-validation-for="NuevoCliente.Apellido" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="NuevoCliente.Direccion" class="form-label"></label>
+            <input asp-for="NuevoCliente.Direccion" class="form-control" />
+            <span asp-validation-for="NuevoCliente.Direccion" class="text-danger"></span>
+        </div>
+        <div class="col-md-1 d-grid align-content-end">
+            <button type="submit" class="btn btn-primary">Agregar</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Direccion</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cliente in Model.Clientes)
+        {
+            <tr>
+                <td>@cliente.Id</td>
+                <td>@cliente.Nombre</td>
+                <td>@cliente.Apellido</td>
+                <td>@cliente.Direccion</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

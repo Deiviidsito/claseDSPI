@@ -1,0 +1,60 @@
+@page
+@model VehiculosModel
+@{
+    ViewData["Title"] = "Vehiculos";
+}
+
+<h1>Vehiculos</h1>
+
+<form method="post" class="mb-4">
+    <div class="row g-2">
+        <div class="col-md-3">
+            <label asp-for="NuevoVehiculo.Marca" class="form-label"></label>
+            <input asp-for="NuevoVehiculo.Marca" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="NuevoVehiculo.Modelo" class="form-label"></label>
+            <input asp-for="NuevoVehiculo.Modelo" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="NuevoVehiculo.Patente" class="form-label"></label>
+            <input asp-for="NuevoVehiculo.Patente" class="form-control" />
+            <span asp-validation-for="NuevoVehiculo.Patente" class="text-danger"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="NuevoVehiculo.Estado" class="form-label"></label>
+            <input asp-for="NuevoVehiculo.Estado" class="form-control" />
+        </div>
+        <div class="col-md-2 d-grid align-content-end">
+            <button type="submit" class="btn btn-primary">Agregar</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Patente</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vehiculo in Model.Vehiculos)
+        {
+            <tr>
+                <td>@vehiculo.Id</td>
+                <td>@vehiculo.Marca</td>
+                <td>@vehiculo.Modelo</td>
+                <td>@vehiculo.Patente</td>
+                <td>@vehiculo.Estado</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
